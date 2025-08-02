@@ -1,0 +1,586 @@
+{
+  "entry_count": 14,
+  "exit_count": 9,
+  "total_inside": 8,
+  "alert_triggered": false,
+  "timestamp": "2025-08-02T07:57:29.657Z",
+  "alert_limit": 10,
+  "crowd_history": [
+    {
+      "total_inside": 4,
+      "timestamp": "2025-07-14T14:08:42.317Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-07-14T14:08:43.882Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-07-14T14:08:45.643Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:47.633Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:49.111Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:50.536Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:51.834Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:53.293Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:54.754Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-07-14T14:08:56.078Z"
+    },
+    {
+      "total_inside": 6,
+      "timestamp": "2025-07-14T14:08:57.496Z"
+    },
+    {
+      "total_inside": 6,
+      "timestamp": "2025-07-14T14:08:58.177Z"
+    },
+    {
+      "total_inside": 6,
+      "timestamp": "2025-07-14T14:08:59.040Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:00.638Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:02.165Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:03.786Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:05.329Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:06.833Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:08.351Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-07-14T14:09:09.913Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-07-14T14:09:11.491Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-07-14T14:09:13.155Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-07-14T14:09:14.798Z"
+    },
+    {
+      "total_inside": 9,
+      "timestamp": "2025-07-14T14:09:16.384Z"
+    },
+    {
+      "total_inside": 9,
+      "timestamp": "2025-07-14T14:09:17.893Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:18.073Z"
+    },
+    {
+      "total_inside": 9,
+      "timestamp": "2025-07-14T14:09:19.626Z"
+    },
+    {
+      "total_inside": 10,
+      "timestamp": "2025-07-14T14:09:21.328Z"
+    },
+    {
+      "total_inside": 11,
+      "timestamp": "2025-07-14T14:09:23.494Z"
+    },
+    {
+      "total_inside": 11,
+      "timestamp": "2025-07-14T14:09:25.693Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:27.832Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:29.373Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:30.953Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:32.414Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:33.860Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:35.402Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:36.958Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:38.752Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:09:39.337Z"
+    },
+    {
+      "total_inside": 12,
+      "timestamp": "2025-07-14T14:09:40.469Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:42.052Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:43.562Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:45.126Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:46.739Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:48.485Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:50.320Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:52.084Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:53.874Z"
+    },
+    {
+      "total_inside": 13,
+      "timestamp": "2025-07-14T14:09:55.563Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:09:57.308Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:09:58.897Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:00.662Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:02.284Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-07-14T14:10:02.850Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:03.837Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:05.309Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:06.935Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:08.522Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:10.042Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:11.689Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:13.260Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:14.813Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:16.314Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:17.903Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:19.450Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:20.998Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:22.640Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:24.189Z"
+    },
+    {
+      "total_inside": 9,
+      "timestamp": "2025-07-14T14:10:24.861Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:25.635Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:27.033Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:28.846Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:30.408Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:31.915Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:33.389Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:34.965Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:36.598Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:38.124Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:39.633Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:41.131Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:42.618Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:44.065Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:45.533Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-07-14T14:10:46.648Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:47.149Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:10:48.659Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:50.334Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:51.938Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:53.578Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:55.083Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:56.598Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:58.156Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:10:59.726Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:11:01.401Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:11:02.994Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:11:04.537Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:11:06.097Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:11:07.627Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-07-14T14:11:07.805Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:09.239Z"
+    },
+    {
+      "total_inside": 15,
+      "timestamp": "2025-07-14T14:11:10.908Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:12.541Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:14.357Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:16.070Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:17.900Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:19.332Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:21.095Z"
+    },
+    {
+      "total_inside": 14,
+      "timestamp": "2025-07-14T14:11:22.700Z"
+    },
+    {
+      "total_inside": 0,
+      "timestamp": "2025-08-02T07:56:12.163Z"
+    },
+    {
+      "total_inside": 0,
+      "timestamp": "2025-08-02T07:56:14.851Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:20.672Z"
+    },
+    {
+      "total_inside": 3,
+      "timestamp": "2025-08-02T07:56:24.037Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:25.914Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:29.328Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:32.021Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:33.770Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:36.643Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:39.011Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:40.848Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:43.266Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:45.146Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:45.471Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:47.238Z"
+    },
+    {
+      "total_inside": 4,
+      "timestamp": "2025-08-02T07:56:49.127Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:50.812Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:52.552Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:54.560Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:56.399Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:58.318Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:56:59.975Z"
+    },
+    {
+      "total_inside": 5,
+      "timestamp": "2025-08-02T07:57:01.828Z"
+    },
+    {
+      "total_inside": 6,
+      "timestamp": "2025-08-02T07:57:03.645Z"
+    },
+    {
+      "total_inside": 6,
+      "timestamp": "2025-08-02T07:57:06.795Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-08-02T07:57:09.980Z"
+    },
+    {
+      "total_inside": 6,
+      "timestamp": "2025-08-02T07:57:10.592Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-08-02T07:57:12.450Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-08-02T07:57:15.308Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-08-02T07:57:17.366Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-08-02T07:57:19.951Z"
+    },
+    {
+      "total_inside": 7,
+      "timestamp": "2025-08-02T07:57:22.553Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-08-02T07:57:24.856Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-08-02T07:57:26.582Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-08-02T07:57:28.245Z"
+    },
+    {
+      "total_inside": 8,
+      "timestamp": "2025-08-02T07:57:29.657Z"
+    }
+  ]
+}

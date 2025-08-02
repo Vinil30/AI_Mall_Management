@@ -1,0 +1,3 @@
+@echo off
+echo Starting Walmart MallHub System...
+start "Backend" cmd /k "node server_simple.js" && timeout /t 3 /nobreak >nul && start "Detection" cmd /k "python run_detection.py" && timeout /t 2 /nobreak >nul && start http://localhost:3000 && start http://localhost:3000/admin && echo System started! Access at http://localhost:3000 

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test</title>
+    <style>
+        .section { display: none; padding: 20px; }
+        .section.active { display: block; }
+        .nav-link { cursor: pointer; padding: 10px; margin: 5px; background: #f0f0f0; }
+        .nav-link.active { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-link active" data-section="dashboard">Dashboard</div>
+        <div class="nav-link" data-section="crowd">Crowd</div>
+        <div class="nav-link" data-section="location">Location</div>
+        <div class="nav-link" data-section="shop">Shop</div>
+        <div class="nav-link" data-section="chat">Chat</div>
+    </nav>
+    
+    <section id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+        <p>This is the dashboard section.</p>
+    </section>
+    
+    <section id="crowd" class="section">
+        <h2>Crowd Monitor</h2>
+        <p>This is the crowd monitoring section.</p>
+    </section>
+    
+    <section id="location" class="section">
+        <h2>Location Services</h2>
+        <p>This is the location services section.</p>
+    </section>
+    
+    <section id="shop" class="section">
+        <h2>Shop</h2>
+        <p>This is the shop section.</p>
+    </section>
+    
+    <section id="chat" class="section">
+        <h2>Chat</h2>
+        <p>This is the chat section.</p>
+    </section>
+    
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                const section = this.getAttribute('data-section');
+                showSection(section);
+            });
+        });
+        
+        function showSection(sectionName) {
+            console.log('Switching to section:', sectionName);
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                const activeLink = document.querySelector(`[data-section="${sectionName}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+                
+                console.log('Section switched successfully');
+            } else {
+                console.error('Section not found:', sectionName);
+            }
+        }
+    </script>
+</body>
+</html> 

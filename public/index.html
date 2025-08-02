@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walmart MallHub - Smart Shopping Experience</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <span>Walmart MallHub</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                </a>
+                <a href="#crowd" class="nav-link" data-section="crowd">
+                    <i class="fas fa-users"></i>
+                </a>
+                <a href="#location" class="nav-link" data-section="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                </a>
+                <a href="#shop" class="nav-link" data-section="shop">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+                <a href="#chat" class="nav-link" data-section="chat">
+                    <i class="fas fa-robot"></i>
+                </a>
+                <a href="/admin" target="_blank" class="admin-link">
+                    <i class="fas fa-cog"></i>
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="location-btn" onclick="getCurrentLocation()">
+                    <i class="fas fa-location-arrow"></i>
+                    <span id="currentLocation">Get Location</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Smart Shopping Starts Here</h1>
+                    <p class="hero-subtitle">Experience the future of retail with real-time crowd monitoring, AI-powered assistance, and seamless takeaway ordering</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="scrollToSection('shop')">
+                            <i class="fas fa-shopping-bag"></i> Start Shopping
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('crowd')">
+                            <i class="fas fa-chart-line"></i> Check Crowd Status
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="hero-card-content">
+                            <h3>Live Crowd Data</h3>
+                            <p>Real-time monitoring for the best shopping experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Current Crowd</h3>
+                            <div class="stat-number" id="crowdNumber">0</div>
+                            <div class="stat-status" id="crowdStatus">Loading...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Your Cart</h3>
+                            <div class="stat-number" id="orderCount">0</div>
+                            <div class="stat-status">Items ready</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Nearby Stores</h3>
+                            <div class="stat-number" id="nearbyStores">3</div>
+                            <div class="stat-status">Within 5 miles</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>AI Assistant</h3>
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-status">Always available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Recommendations -->
+            <div class="recommendations-section">
+                <h2 class="section-title">Smart Recommendations</h2>
+                <div class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Best Time to Visit</h3>
+                        <p id="crowdRecommendation">Perfect time to visit! Crowd levels are low and comfortable.</p>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Fast Pickup</h3>
+                        <p>Order now and pick up in 15-20 minutes. Skip the lines!</p>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <h3>Smart Location</h3>
+                        <p>Find less crowded stores near you for a better shopping experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crowd Monitor Section -->
+        <section id="crowd" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i> Live Crowd Monitoring
+                </h2>
+                <p class="section-subtitle">Real-time crowd data to help you plan your visit</p>
+            </div>
+            
+            <div class="crowd-dashboard">
+                <div class="crowd-main">
+                    <div class="crowd-visual">
+                        <div class="crowd-circle">
+                            <div class="crowd-number" id="crowdNumberLarge">0</div>
+                            <div class="crowd-label">People Inside</div>
+                            <div class="crowd-status-badge" id="crowdStatusBadge">Low</div>
+                        </div>
+                    </div>
+                    <div class="crowd-details">
+                        <div class="crowd-stat">
+                            <span class="stat-label">Entry Count</span>
+                            <span class="stat-value" id="entryCount">0</span>
+                        </div>
+                        <div class="crowd-stat">
+                            <span class="stat-label">Exit Count</span>
+                            <span class="stat-value" id="exitCount">0</span>
+                        </div>
+                        <div class="crowd-stat">
+                            <span class="stat-label">Last Updated</span>
+                            <span class="stat-value" id="lastUpdated">Just now</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="crowd-recommendations">
+                    <h3>Smart Recommendations</h3>
+                    <div class="recommendation-list">
+                        <div class="recommendation-item">
+                            <i class="fas fa-lightbulb"></i>
+                            <span id="crowdRecommendationDetailed">Perfect time to visit! Crowd levels are low and comfortable.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Services Section -->
+        <section id="location" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-map-marker-alt"></i> Find Nearby Stores
+                </h2>
+                <p class="section-subtitle">Discover less crowded stores near your location</p>
+            </div>
+            
+            <div class="location-dashboard">
+                <div class="location-search">
+                    <div class="search-container">
+                        <div class="search-input-group">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="locationInput" placeholder="Enter your address or use current location">
+                            <button class="location-btn" onclick="getCurrentLocation()">
+                                <i class="fas fa-location-arrow"></i>
+                            </button>
+                        </div>
+                        <button class="search-btn" onclick="findNearbyStores()">
+                            <i class="fas fa-search"></i> Find Stores
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="location-results">
+                    <div class="results-header">
+                        <h3>Nearby Walmart Stores</h3>
+                        <div class="results-count" id="resultsCount">0 stores found</div>
+                    </div>
+                    <div class="branches-grid" id="branchesGrid">
+                        <!-- Branch cards will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shopping Section -->
+        <section id="shop" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-shopping-bag"></i> Smart Shopping
+                </h2>
+                <p class="section-subtitle">Order ahead and skip the lines with our takeaway service</p>
+            </div>
+            
+            <div class="shop-dashboard">
+                <div class="shop-header">
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="all">
+                            <i class="fas fa-th-large"></i> All Items
+                        </button>
+                        <button class="category-tab" data-category="Food">
+                            <i class="fas fa-utensils"></i> Food
+                        </button>
+                        <button class="category-tab" data-category="Beverages">
+                            <i class="fas fa-coffee"></i> Beverages
+                        </button>
+                        <button class="category-tab" data-category="Groceries">
+                            <i class="fas fa-shopping-basket"></i> Groceries
+                        </button>
+                        <button class="category-tab" data-category="Dessert">
+                            <i class="fas fa-ice-cream"></i> Desserts
+                        </button>
+                    </div>
+                    
+                    <div class="cart-summary" onclick="showCart()">
+                        <div class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div class="cart-count" id="cartCount">0</div>
+                        </div>
+                        <div class="cart-info">
+                            <span class="cart-total" id="cartTotal">$0.00</span>
+                            <span class="cart-label">View Cart</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section id="chat" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-robot"></i> AI Shopping Assistant
+                </h2>
+                <p class="section-subtitle">Get instant help with your shopping needs</p>
+            </div>
+            
+            <div class="chat-dashboard">
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <div class="chat-info">
+                            <i class="fas fa-robot"></i>
+                            <span>Walmart AI Assistant</span>
+                        </div>
+                        <div class="chat-status">Online</div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I'm your Walmart AI assistant. I can help you with:</p>
+                                <ul>
+                                    <li>Finding products and deals</li>
+                                    <li>Checking store hours and locations</li>
+                                    <li>Getting shopping recommendations</li>
+                                    <li>Placing takeaway orders</li>
+                                    <li>Checking crowd levels</li>
+                                </ul>
+                                <p>What would you like to know today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Ask me anything about shopping...">
+                        <button id="sendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions-grid">
+                        <button class="quick-action-btn" onclick="askAI('Check crowd levels')">
+                            <i class="fas fa-users"></i>
+                            <span>Crowd Status</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="askAI('Find nearby stores')">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Store Locations</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="askAI('Show food deals')">
+                            <i class="fas fa-utensils"></i>
+                            <span>Food Deals</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="askAI('Store hours')">
+                            <i class="fas fa-clock"></i>
+                            <span>Store Hours</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+                <button class="close-modal" onclick="closeCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="cartSubtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax:</span>
+                        <span id="cartTax">$0.00</span>
+                    </div>
+                    <div class="total-row total">
+                        <span>Total:</span>
+                        <span id="cartTotalModal">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCart()">Continue Shopping</button>
+                <button class="btn btn-primary" onclick="checkout()" id="checkoutBtn" disabled>
+                    <i class="fas fa-credit-card"></i> Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle"></i> Order Confirmed!</h3>
+                <button class="close-modal" onclick="closeOrderModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary">
+                    <div class="order-number">
+                        <h4>Order #<span id="orderNumber"></span></h4>
+                        <p>Your order has been placed successfully!</p>
+                    </div>
+                    <div class="order-items" id="orderItems">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    <div class="order-total">
+                        Total: <span id="orderTotal"></span>
+                    </div>
+                    <div class="pickup-info">
+                        <i class="fas fa-clock"></i>
+                        <p><strong>Estimated Pickup Time:</strong> 15-20 minutes</p>
+                        <p><strong>Pickup Location:</strong> Main Entrance - Order Counter</p>
+                        <p><strong>Instructions:</strong> Show your order number to the staff</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeOrderModal()">
+                    <i class="fas fa-home"></i> Back to Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html> 

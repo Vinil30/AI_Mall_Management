@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mall Management System - Admin Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-styles.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>MallHub Admin</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#security" class="nav-link" data-section="security">
+                    <i class="fas fa-camera"></i> Security
+                </a>
+                <a href="#inventory" class="nav-link" data-section="inventory">
+                    <i class="fas fa-boxes"></i> Inventory
+                </a>
+                <a href="#orders" class="nav-link" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </a>
+                <a href="#chatbot" class="nav-link" data-section="chatbot">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </a>
+            </div>
+            <div class="nav-user">
+                <span id="adminName">Admin</span>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+                <p>Real-time overview of mall operations</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Quick Stats -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Current Crowd</h3>
+                            <div class="stat-number" id="currentCrowd">-</div>
+                            <p id="crowdStatus">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active Alerts</h3>
+                            <div class="stat-number" id="activeAlerts">-</div>
+                            <p id="alertStatus">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Today's Orders</h3>
+                            <div class="stat-number" id="todayOrders">-</div>
+                            <p id="orderStatus">Loading...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Today's Revenue</h3>
+                            <div class="stat-number" id="todayRevenue">-</div>
+                            <p id="revenueStatus">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Overview -->
+                <div class="security-overview">
+                    <h3><i class="fas fa-shield-alt"></i> Security Overview</h3>
+                    <div class="security-grid">
+                        <div class="security-item">
+                            <i class="fas fa-camera"></i>
+                            <span>Cameras Active: <strong id="activeCameras">4</strong></span>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-eye"></i>
+                            <span>AI Detection: <strong id="aiStatus">Active</strong></span>
+                        </div>
+                        <div class="security-item">
+                            <i class="fas fa-bell"></i>
+                            <span>Alerts Today: <strong id="alertsToday">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Section -->
+        <section id="security" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-camera"></i> Security Monitoring</h2>
+                <p>Real-time security alerts and camera feeds</p>
+            </div>
+            
+            <div class="security-dashboard">
+                <!-- Live Alerts -->
+                <div class="alerts-panel">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Live Security Alerts</h3>
+                    <div class="alerts-list" id="securityAlerts">
+                        <!-- Alerts will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Camera Feeds -->
+                <div class="camera-feeds">
+                    <h3><i class="fas fa-video"></i> Live Camera Feeds</h3>
+                    <div class="camera-grid">
+                        <div class="camera-feed">
+                            <div class="camera-header">
+                                <span><i class="fas fa-sign-in-alt"></i> Entry Analysis</span>
+                                <div class="camera-status active" id="camera1Status"></div>
+                            </div>
+                            <div class="camera-video-container">
+                                <img id="entryMjpeg" class="camera-video" src="http://localhost:5001/mjpeg/entry" alt="Entry Live Feed" />
+                                <div class="camera-overlay">
+                                    <div class="camera-info">
+                                        <span class="camera-title">Entry Analysis</span>
+                                        <span class="camera-status-text">Live</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="camera-feed">
+                            <div class="camera-header">
+                                <span><i class="fas fa-sign-out-alt"></i> Exit Analysis</span>
+                                <div class="camera-status active" id="camera2Status"></div>
+                            </div>
+                            <div class="camera-video-container">
+                                <img id="exitMjpeg" class="camera-video" src="http://localhost:5001/mjpeg/exit" alt="Exit Live Feed" />
+                                <div class="camera-overlay">
+                                    <div class="camera-info">
+                                        <span class="camera-title">Exit Analysis</span>
+                                        <span class="camera-status-text">Live</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="camera-feed">
+                            <div class="camera-header">
+                                <span><i class="fas fa-user-secret"></i> Thief Detection</span>
+                                <div class="camera-status active" id="camera3Status"></div>
+                            </div>
+                            <div class="camera-video-container">
+                                <img id="thiefMjpeg" class="camera-video" src="http://localhost:5001/mjpeg/thief" alt="Thief Detection Live Feed" />
+                                <div class="camera-overlay">
+                                    <div class="camera-info">
+                                        <span class="camera-title">Thief Detection</span>
+                                        <span class="camera-status-text">Live</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AI Detection Log -->
+                <div class="ai-detection-log">
+                    <h3><i class="fas fa-brain"></i> AI Detection Log</h3>
+                    <div class="detection-list" id="detectionLog">
+                        <!-- Detection logs will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-boxes"></i> Inventory Management</h2>
+                <p>Manage products, stock levels, and expiry dates</p>
+            </div>
+            
+            <div class="inventory-dashboard">
+                <!-- Inventory Stats -->
+                <div class="inventory-stats">
+                    <div class="inventory-stat">
+                        <i class="fas fa-box"></i>
+                        <div>
+                            <h4>Total Products</h4>
+                            <span id="totalProducts">-</span>
+                        </div>
+                    </div>
+                    <div class="inventory-stat">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <h4>Low Stock Items</h4>
+                            <span id="lowStockItems">-</span>
+                        </div>
+                    </div>
+                    <div class="inventory-stat">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Expiring Soon</h4>
+                            <span id="expiringSoon">-</span>
+                        </div>
+                    </div>
+                    <div class="inventory-stat">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <h4>Expired Items</h4>
+                            <span id="expiredItems">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product Management -->
+                <div class="product-management">
+                    <div class="management-header">
+                        <h3>Product Management</h3>
+                        <button class="add-product-btn" onclick="showAddProductModal()">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </div>
+                    
+                    <div class="product-filters">
+                        <input type="text" id="productSearch" placeholder="Search products...">
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Beverages">Beverages</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                        </select>
+                        <select id="stockFilter">
+                            <option value="">All Stock Levels</option>
+                            <option value="low">Low Stock</option>
+                            <option value="out">Out of Stock</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                    </div>
+                    
+                    <div class="products-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Price</th>
+                                    <th>Expiry Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                                <!-- Products will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-shopping-cart"></i> Order Management</h2>
+                <p>Manage takeaway orders and customer requests</p>
+            </div>
+            
+            <div class="orders-dashboard">
+                <!-- Order Stats -->
+                <div class="order-stats">
+                    <div class="order-stat">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Pending</h4>
+                            <span id="pendingOrders">-</span>
+                        </div>
+                    </div>
+                    <div class="order-stat">
+                        <i class="fas fa-cog"></i>
+                        <div>
+                            <h4>Preparing</h4>
+                            <span id="preparingOrders">-</span>
+                        </div>
+                    </div>
+                    <div class="order-stat">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <h4>Ready</h4>
+                            <span id="readyOrders">-</span>
+                        </div>
+                    </div>
+                    <div class="order-stat">
+                        <i class="fas fa-truck"></i>
+                        <div>
+                            <h4>Completed</h4>
+                            <span id="completedOrders">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Orders List -->
+                <div class="orders-list">
+                    <div class="orders-header">
+                        <h3>Recent Orders</h3>
+                        <div class="order-filters">
+                            <select id="orderStatusFilter">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="preparing">Preparing</option>
+                                <option value="ready">Ready</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="orders-grid" id="ordersGrid">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Section -->
+        <section id="chatbot" class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-robot"></i> AI Assistant</h2>
+                <p>Get insights and manage operations with AI</p>
+            </div>
+            
+            <div class="admin-chatbot-container">
+                <div class="chat-window" id="adminChatWindow">
+                    <div class="chat-messages" id="adminChatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I'm your AI assistant. I can help you with:</p>
+                                <ul>
+                                    <li>Inventory management and expiry alerts</li>
+                                    <li>Security monitoring and incident reports</li>
+                                    <li>Sales analytics and performance metrics</li>
+                                    <li>Order management and customer insights</li>
+                                </ul>
+                                <p>What would you like to check today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="adminChatInput" placeholder="Ask about inventory, security, or analytics...">
+                        <button id="adminSendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" data-action="check-expired">
+                            <i class="fas fa-clock"></i> Check Expired Products
+                        </button>
+                        <button class="action-btn" data-action="low-stock">
+                            <i class="fas fa-exclamation-triangle"></i> Low Stock Alert
+                        </button>
+                        <button class="action-btn" data-action="security-status">
+                            <i class="fas fa-shield-alt"></i> Security Status
+                        </button>
+                        <button class="action-btn" data-action="sales-report">
+                            <i class="fas fa-chart-bar"></i> Sales Report
+                        </button>
+                        <button class="action-btn" data-action="crowd-analysis">
+                            <i class="fas fa-users"></i> Crowd Analysis
+                        </button>
+                        <button class="action-btn" data-action="system-health">
+                            <i class="fas fa-heartbeat"></i> System Health
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Add New Product</h3>
+                <button class="close-modal" onclick="closeAddProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Food">Food</option>
+                                <option value="Beverages">Beverages</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Home & Garden">Home & Garden</option>
+                                <option value="Beauty">Beauty</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Books">Books</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price ($)</label>
+                            <input type="number" id="productPrice" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity</label>
+                            <input type="number" id="productStock" min="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productExpiry">Expiry Date</label>
+                            <input type="date" id="productExpiry" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productBrand">Brand</label>
+                            <input type="text" id="productBrand">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productIngredients">Ingredients (comma-separated)</label>
+                        <input type="text" id="productIngredients" placeholder="e.g., flour, sugar, eggs">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productAllergens">Allergens (comma-separated)</label>
+                        <input type="text" id="productAllergens" placeholder="e.g., nuts, dairy, gluten">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i> Add Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html> 
